@@ -1,90 +1,70 @@
-const cells = document.querySelectorAll(".cell");
+/* 🐱 EMOJI TERBANG */
+setInterval(()=>{
+  const e = document.createElement("div");
+  e.className = "float";
 
-let currentPlayer = "N";
-let gameOver = false;
+  const emojis = ["🐱","💗","🌸","✨"];
+  e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
 
-cells.forEach(function (cell) {
-  cell.addEventListener("click", function () {
+  e.style.left = Math.random()*100 + "vw";
+  e.style.fontSize = (20 + Math.random()*20) + "px";
 
-    if (gameOver) return;
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),5000);
+},400);
 
-    if (cell.textContent !== "") return;
 
-    cell.textContent = currentPlayer;
+/* 🌸 BUNGA JATUH */
+setInterval(()=>{
+  const l = document.createElement("img");
+  l.className = "lily";
 
-    checkWinner();
+  l.src = "https://cdn-icons-png.flaticon.com/512/766/766187.png";
 
-    if (!gameOver) {
-      currentPlayer = currentPlayer === "N" ? "S" : "N";
-    }
+  l.style.left = Math.random()*100 + "vw";
+  l.style.animationDuration = (3 + Math.random()*5) + "s";
 
-  });
+  document.body.appendChild(l);
+  setTimeout(()=>l.remove(),8000);
+},700);
+
+
+/* 🎵 MUSIK */
+const audio = new Audio("https://files.catbox.moe/3x0lpf.mp3");
+audio.loop = true;
+
+function toggleMusic(){
+  const btn = document.getElementById("btnMusic");
+
+  if(audio.paused){
+    audio.play();
+    btn.innerText = "Pause 🎵";
+  }else{
+    audio.pause();
+    btn.innerText = "Play 🎵";
+  }
+}
+
+
+/* 📸 FOTO MUNCUL */
+function showPhoto(){
+  const img = document.createElement("img");
+
+  img.src = "https://i.pinimg.com/564x/8f/5a/6e/8f5a6e8c3f1c3b5f6b7d6d6a1c.jpg";
+  img.style.position = "absolute";
+  img.style.top = "20%";
+  img.style.left = "50%";
+  img.style.transform = "translateX(-50%)";
+  img.style.width = "200px";
+  img.style.borderRadius = "20px";
+  img.style.boxShadow = "0 0 20px rgba(255,105,180,0.6)";
+  img.style.animation = "fadeIn 2s";
+
+  document.body.appendChild(img);
+}
+
+
+/* ✨ AUTO FOTO */
+window.addEventListener("load", ()=>{
+  setTimeout(showPhoto,2000);
 });
-
-function checkWinner() {
-
-  const values = [];
-
-  cells.forEach(function (cell) {
-    values.push(cell.textContent);
-  });
-
-  const winPatterns = [
-    [0,1,2],
-    [3,4,5],
-    [6,7,8],
-
-    [0,3,6],
-    [1,4,7],
-    [2,5,8],
-
-    [0,4,8],
-    [2,4,6]
-  ];
-
-  for (let i = 0; i < winPatterns.length; i++) {
-
-    const a = winPatterns[i][0];
-    const b = winPatterns[i][1];
-    const c = winPatterns[i][2];
-
-    if (
-      values[a] !== "" &&
-      values[a] === values[b] &&
-      values[b] === values[c]
-    ) {
-
-      alert(values[a] + " Menang!");
-
-      gameOver = true;
-
-      return;
-    }
-  }
-
-  let penuh = true;
-
-  for (let i = 0; i < values.length; i++) {
-    if (values[i] === "") {
-      penuh = false;
-      break;
-    }
-  }
-
-  if (penuh) {
-    alert("Permainan Seri!");
-    gameOver = true;
-  }
-
-}
-
-function restartGame() {
-
-  cells.forEach(function (cell) {
-    cell.textContent = "";
-  });
-
-  currentPlayer = "N";
-  gameOver = false;
-
-}

@@ -1,35 +1,251 @@
 <!DOCTYPE html>
-<html> 
-   
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-content="width=device-width, 
-initial-scale=1">
-  <title>seffin tic tac toe</title>
-  
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Nayaa 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display&display=swap');
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffc0cb,#c8f7c5);
+  overflow:hidden;
+}
+
+/* intro screen */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000000cc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  z-index:999;
+}
+
+.intro h2{
+  font-family:'Playfair Display';
+  font-size:30px;
+  margin-bottom:20px;
+}
+
+.intro button{
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:pink;
+  color:white;
+  cursor:pointer;
+}
+
+/* container */
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+/* title */
+h1{
+  font-family:'Playfair Display';
+  color:#ff4d88;
+  font-size:45px;
+  text-shadow:0 0 25px pink;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px pink;}
+  to{ text-shadow:0 0 30px hotpink;}
+}
+
+/* text */
+#text{
+  max-width:650px;
+  margin:auto;
+  font-size:18px;
+  line-height:1.7;
+  opacity:0;
+}
+
+/* button */
+.main-btn{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,#ff99cc,#66ff99);
+  color:white;
+  cursor:pointer;
+}
+
+/* gallery */
+.gallery{
+  margin-top:25px;
+}
+
+.gallery img{
+  width:150px;
+  margin:10px;
+  border-radius:20px;
+  box-shadow:0 0 20px pink;
+  transition:.5s;
+}
+
+.gallery img:hover{
+  transform:scale(1.2) rotate(3deg);
+}
+
+/* floating emoji */
+.float{
+  position:fixed;
+  font-size:22px;
+  animation:up 5s linear infinite;
+}
+
+@keyframes up{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* lily */
+.lily{
+  position:fixed;
+  width:45px;
+  animation:fall 10s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-100px) rotate(0deg);}
+  to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* click heart */
+.click-heart{
+  position:fixed;
+  font-size:22px;
+  animation:pop 1.5s forwards;
+}
+
+@keyframes pop{
+  0%{transform:scale(1);}
+  100%{transform:scale(2);opacity:0;}
+}
+</style>
 </head>
 
 <body>
-  <h1>Seffin Tic Tac Toe</h1>
-  
-  <div id="board">
-    <div class="cell"></div>
-    <div class="cell"></div>
-    <div class="cell"></div>
-    
-    <div class="cell"></div>
-    <div class="cell"></div>
-    <div class="cell"></div>
-    
-    <div class="cell"></div>
-    <div class="cell"></div>
-    <div class="cell"></div>
-  </div>
-  
-  
-  <script src="script.js"></script>
-</body>
 
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h2>Hai Nayaa 💖</h2>
+  <button onclick="enter()">Masuk 🌸</button>
+</div>
+
+<div class="container">
+  <h1>Selamat Ulang Tahun 💖</h1>
+
+  <p id="text">Hari ini spesial banget...</p>
+
+  <button class="main-btn" onclick="start()">Buka Pesan 💌</button>
+
+  <div class="gallery">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+  </div>
+</div>
+
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function enter(){
+  document.getElementById("intro").style.display="none";
+}
+
+function start(){
+  document.getElementById("musik").play();
+
+  let text = "Selamat ulang tahun yaa Nayaa 💖✨\n\n" +
+  "Hari ini bukan cuma tentang angka,\n" +
+  "tapi tentang semua versi kamu yang sudah kuat sampai di sini 🌷\n\n" +
+
+  "Kamu itu seperti bunga lily,\n" +
+  "lembut, tenang, tapi indah dengan cara yang nggak semua orang punya 🌸\n\n" +
+
+  "Kadang hal kecil dari kamu,\n" +
+  "udah cukup bikin hari terasa lebih ringan 😆✨\n\n" +
+
+  "Semoga di umur kamu sekarang,\n" +
+  "semua yang kamu harapkan bisa pelan-pelan jadi nyata 🌙💗\n\n" +
+
+  "Dan semoga kamu selalu dikelilingi hal-hal baik 💕\n\n" +
+
+  "Tetap jadi kamu yaa...\n" +
+  "karena kamu itu spesial banget 💖";
+
+  typeWriter(text);
+}
+
+/* typewriter */
+function typeWriter(text){
+  let i=0;
+  let speed=40;
+  let el=document.getElementById("text");
+  el.innerHTML="";
+  el.style.opacity=1;
+
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+/* emoji efek (NO ANJING) */
+setInterval(()=>{
+  let e=document.createElement("div");
+  e.className="float";
+  let emojis=["🐱","💗","🌸","✨"];
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),5000);
+},400);
+
+/* lily */
+setInterval(()=>{
+  let l=document.createElement("img");
+  l.src="https://cdn-icons-png.flaticon.com/512/766/766187.png";
+  l.className="lily";
+  l.style.left=Math.random()*100+"vw";
+  document.body.appendChild(l);
+  setTimeout(()=>l.remove(),10000);
+},1200);
+
+/* klik heart */
+document.addEventListener("click",function(e){
+  let h=document.createElement("div");
+  h.className="click-heart";
+  h.innerHTML="💗";
+  h.style.left=e.clientX+"px";
+  h.style.top=e.clientY+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1500);
+});
+</script>
+
+</body>
 </html>
